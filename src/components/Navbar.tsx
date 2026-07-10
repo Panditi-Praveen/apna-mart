@@ -53,6 +53,11 @@ function Navbar() {
             <FaShoppingCart />
             Cart
           </Link>
+          <Link to="/order" className="flex items-center gap-2 hover:text-green-600">
+            <FaShoppingCart />
+            Order
+          </Link>
+          
 
           <Link to="/register" className="flex items-center gap-2 hover:text-green-600">
             <FaUser />
