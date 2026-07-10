@@ -1,7 +1,14 @@
+import { useEffect } from "react";
 import { nonVegItems } from "../data/NonVeg";
 import ProductCard from "../components/ProductCard";
 
 function NonVeg() {
+  useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    behavior: "instant" as ScrollBehavior,
+  });
+}, []);
   return (
     <div className="bg-red-50 min-h-screen p-8">
       <h1 className="text-5xl font-bold text-red-700 mb-10">

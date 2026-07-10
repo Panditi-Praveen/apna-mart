@@ -1,7 +1,14 @@
+import { useEffect } from "react";
 import { dairyItems } from "../data/Dairy";
 import ProductCard from "../components/ProductCard";
 
 function Dairy() {
+  useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    behavior: "instant" as ScrollBehavior,
+  });
+}, []);
   return (
     <div className="bg-blue-50 min-h-screen p-8">
       <h1 className="text-5xl font-bold text-blue-700 mb-10">

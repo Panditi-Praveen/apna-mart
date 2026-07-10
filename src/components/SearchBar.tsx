@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FaSearch, FaTimesCircle } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
 import { vegItems } from "../data/Veg";
@@ -11,72 +12,99 @@ function SearchBar() {
   const navigate = useNavigate();
 
   const allProducts = [
-    ...vegItems,
-    ...nonVegItems,
-    ...dairyItems,
+    ...vegItems.map((item) => ({ ...item, category: "veg" })),
+    ...nonVegItems.map((item) => ({ ...item, category: "nonveg" })),
+    ...dairyItems.map((item) => ({ ...item, category: "dairy" })),
   ];
 
   const filteredProducts = allProducts.filter((item) =>
     item.name.toLowerCase().includes(search.toLowerCase())
   );
-  console.log("Search:", search);
 
-console.log(
-  filteredProducts.map((p) => p.name)
-);
+  const goToProduct = (product: (typeof allProducts)[0]) => {
+    navigate(
+      `/${product.category}?product=${encodeURIComponent(product.name)}`
+    );
+
+    setSearch("");
+  };
 
   return (
-    <div className="relative">
+    <div className="relative w-full max-w-xl">
 
-      <input
-        type="text"
-        placeholder="Search groceries..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="w-96 border rounded-lg px-4 py-2"
-      />
+      {/* Search Input */}
+      <div className="relative">
 
-      {search && (
-        <div className="absolute w-full bg-white shadow-lg rounded-lg mt-2 z-50 max-h-80 overflow-y-auto">
+        {/* Search Icon */}
+        <FaSearch
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+        />
 
+        <input
+          type="text"
+          placeholder="Search Milk, Chicken, Paneer..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && filteredProducts.length > 0) {
+              goToProduct(filteredProducts[0]);
+            }
+          }}
+          className="w-full h-12 rounded-xl border border-gray-300 pl-11 pr-11 outline-none transition duration-300 focus:border-green-500 focus:ring-2 focus:ring-green-300"
+        />
+
+        {/* Clear Button */}
+        {search && (
+          <button
+            onClick={() => setSearch("")}
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500"
+          >
+            <FaTimesCircle />
+          </button>
+        )}
+
+      </div>
+
+      {/* Suggestions */}
+      {search.trim() !== "" && (
+        <div
+          className="absolute left-0 right-0 mt-2 max-h-80 overflow-y-auto rounded-xl border border-gray-200 bg-white shadow-2xl z-50"
+        >
           {filteredProducts.length > 0 ? (
             filteredProducts.map((item) => (
               <div
-                key={item.id}
-                onClick={() => {
-                  if (vegItems.some((v) => v.id === item.id))
-                    navigate("/veg");
-
-                  else if (nonVegItems.some((n) => n.id === item.id))
-                    navigate("/nonveg");
-
-                  else
-                    navigate("/dairy");
-
-                  setSearch("");
-                }}
-                className="flex items-center gap-3 p-3 hover:bg-gray-100 cursor-pointer"
+                key={`${item.category}-${item.id}`}
+                onClick={() => goToProduct(item)}
+                className="flex items-center justify-between gap-3 p-3 cursor-pointer hover:bg-green-50 transition-all duration-300"
               >
                 <img
                   src={item.imageurl}
                   alt={item.name}
-                  className="w-12 h-12 rounded object-cover"
+                  className="w-12 h-12 rounded-lg object-cover border"
                 />
 
-                <div>
-                  <p className="font-semibold">{item.name}</p>
-                  <p className="text-green-600">₹{item.price}</p>
+                <div className="flex-1">
+                  <p className="font-semibold text-gray-800">
+                    {item.name}
+                  </p>
+
+                  <p className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full inline-block capitalize mt-1">
+                    {item.category}
+                  </p>
                 </div>
+
+                <span className="font-bold text-green-700 text-lg">
+                  ₹{item.price}
+                </span>
               </div>
             ))
           ) : (
-            <p className="p-4">No Product Found</p>
+            <div className="p-4 text-center text-gray-500">
+              No Product Found
+            </div>
           )}
-          
-
         </div>
       )}
-
     </div>
   );
 }
