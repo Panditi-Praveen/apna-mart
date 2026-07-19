@@ -33,47 +33,68 @@ function ProductCard({ product }: ProductCardProps) {
     }
   }, [isSelected]);
 
+  const handleAddToCart = () => {
+    addToCart(product);
+    toast.success(`${product.name} added to cart`);
+  };
+
   return (
     <div
       ref={cardRef}
-      className={`rounded-2xl overflow-hidden h-full flex flex-col transition-all duration-500
+      className={`group relative bg-white border rounded-xl overflow-hidden h-full flex flex-col transition-all duration-300
       ${
         isSelected
-          ? "bg-green-50 ring-4 ring-green-500 shadow-2xl scale-105"
-          : "bg-white shadow-lg hover:shadow-2xl"
+          ? "border-green-500 ring-2 ring-green-500 shadow-xl"
+          : "border-gray-200 hover:border-green-300 hover:shadow-lg"
       }`}
     >
+      {/* Delivery Badge */}
+      <div className="absolute top-2 left-2 z-10 bg-gray-100 text-gray-700 text-[10px] sm:text-xs font-semibold px-2 py-1 rounded-md">
+        ⚡ 10 MINS
+      </div>
+
       {/* Product Image */}
-      <img
-        src={product.imageurl}
-        alt={product.name}
-        className="w-full h-36 sm:h-44 md:h-48 lg:h-52 object-cover"
-      />
+      <div className="relative bg-gray-50 overflow-hidden">
+        <img
+          src={product.imageurl}
+          alt={product.name}
+          className="w-full h-32 sm:h-40 md:h-44 object-contain p-3 transition-transform duration-300 group-hover:scale-105"
+        />
+      </div>
 
       {/* Product Details */}
-      <div className="p-4 flex flex-col flex-1">
-        <h2 className="text-lg sm:text-xl font-bold text-gray-800">
+      <div className="p-3 sm:p-4 flex flex-col flex-1">
+
+        {/* Product Name */}
+        <h2 className="text-sm sm:text-base font-semibold text-gray-900 line-clamp-2">
           {product.name}
         </h2>
 
-        <p className="text-gray-500 mt-2">
+        {/* Product Description */}
+        <p className="text-xs sm:text-sm text-gray-500 mt-1 line-clamp-2 min-h-[32px]">
           {product.description}
         </p>
 
-        <div className="flex justify-between items-center mt-auto pt-4">
-          <span className="text-2xl font-bold text-green-700">
-            ₹{product.price}
-          </span>
+        {/* Price and Add Button */}
+        <div className="flex justify-between items-end gap-2 mt-auto pt-4">
+
+          <div>
+            <p className="text-xs text-gray-500">
+              Price
+            </p>
+
+            <span className="text-base sm:text-lg font-bold text-gray-900">
+              ₹{product.price}
+            </span>
+          </div>
 
           <button
-            onClick={() => {
-              addToCart(product);
-              toast.success(`${product.name} Added Successfully`);
-            }}
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-xl transition duration-300 text-sm sm:text-base"
+            onClick={handleAddToCart}
+            className="border border-green-600 text-green-700 bg-green-50 hover:bg-green-600 hover:text-white font-bold px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm transition-all duration-300 active:scale-95"
           >
-            Add Cart
+            ADD
           </button>
+
         </div>
       </div>
     </div>

@@ -3,26 +3,54 @@ import { dairyItems } from "../data/Dairy";
 import ProductCard from "../components/ProductCard";
 
 function Dairy() {
+  // Scroll to top when Dairy page opens
   useEffect(() => {
-  window.scrollTo({
-    top: 0,
-    behavior: "instant" as ScrollBehavior,
-  });
-}, []);
-  return (
-    <div className="bg-blue-50 min-h-screen p-8">
-      <h1 className="text-5xl font-bold text-blue-700 mb-10">
-        🥛 Dairy Products
-      </h1>
+    window.scrollTo({
+      top: 0,
+      behavior: "instant" as ScrollBehavior,
+    });
+  }, []);
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-        {dairyItems.map((item) => (
-          <ProductCard
-            key={item.id}
-            product={item}
-          />
-        ))}
+  return (
+    <div className="min-h-screen bg-blue-50">
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
+
+        {/* ================= PAGE HEADER ================= */}
+
+        <div className="mb-6 sm:mb-8 lg:mb-10">
+
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-blue-700">
+            🥛 Dairy Products
+          </h1>
+
+          <p className="text-sm sm:text-base text-gray-600 mt-2">
+            Fresh milk, curd, paneer, cheese and more delivered to your doorstep.
+          </p>
+
+          <p className="text-xs sm:text-sm text-gray-500 mt-2">
+            {dairyItems.length} products available
+          </p>
+
+        </div>
+
+        {/* ================= PRODUCT GRID ================= */}
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 lg:gap-5">
+
+          {dairyItems.map((item) => (
+
+            <ProductCard
+              key={item.id}
+              product={item}
+            />
+
+          ))}
+
+        </div>
+
       </div>
+
     </div>
   );
 }
